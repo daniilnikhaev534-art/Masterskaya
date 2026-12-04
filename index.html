@@ -32,6 +32,11 @@
             scroll-behavior: smooth;
         }
 
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             font-family: 'PT Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-primary);
@@ -985,6 +990,90 @@
         }
 
         @media (max-width: 640px) {
+            .container {
+                padding: 0 16px;
+            }
+            .header-inner {
+                height: auto;
+                padding: 12px 0;
+                gap: 10px;
+            }
+            .brand {
+                gap: 10px;
+                min-width: 0;
+            }
+            .brand-mark {
+                width: 34px;
+                height: 34px;
+                font-size: 14px;
+                flex-shrink: 0;
+            }
+            .brand-name {
+                font-size: 16px;
+                line-height: 1.15;
+            }
+            .brand-sub {
+                font-size: 11px;
+                line-height: 1.25;
+            }
+            .header-contacts .btn {
+                padding: 8px 12px;
+                font-size: 13px;
+                white-space: nowrap;
+            }
+            .hero {
+                padding: 36px 0 48px;
+            }
+            .hero-actions {
+                flex-direction: column;
+            }
+            .hero-actions .btn {
+                width: 100%;
+            }
+            section {
+                padding: 48px 0;
+            }
+            .work-header {
+                flex-direction: column;
+                gap: 4px;
+            }
+            .work-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .work-footer .btn {
+                width: 100%;
+            }
+            .materials-table,
+            .materials-table tbody,
+            .materials-table tr,
+            .materials-table td {
+                display: block;
+                width: 100%;
+            }
+            .materials-table thead {
+                display: none;
+            }
+            .materials-table tr {
+                padding: 16px;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .materials-table td {
+                padding: 4px 0;
+                border: none;
+                width: 100% !important;
+            }
+            .calc-box {
+                padding: 20px 16px;
+            }
+            .calc-summary {
+                padding: 20px 16px;
+            }
+            .workshop-info,
+            .order-form {
+                padding: 22px 16px;
+            }
             .hero-facts,
             .wood-selector,
             .footer-grid {
