@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Верстак и Брус | Столярная мастерская и мебель из массива на заказ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: {
+              bg: '#F5F2EB',
+              surface: '#EDE8DD',
+              line: '#D8D1C5',
+              muted: '#6E675F',
+            },
+            espresso: {
+              DEFAULT: '#231F1D',
+              soft: '#3A3430',
+            },
+            amberwood: {
+              DEFAULT: '#9A5B2A',
+              dark: '#7D471E',
+            }
+          },
+          fontFamily: {
+            serif: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"PT Sans"', 'sans-serif'],
+          },
+          borderRadius: {
+            none: '0px',
+            xs: '2px',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F5F2EB;
+      color: #231F1D;
+      font-family: 'PT Sans', sans-serif;
+    }
+    h1, h2, h3, h4, .font-serif-title {
+      font-family: 'Lora', Georgia, serif;
+    }
+    /* Стилизация ползунков в калькуляторе */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: #D8D1C5;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      background: #9A5B2A;
+      border-radius: 2px;
+      cursor: pointer;
+      border: 1px solid #231F1D;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      background: #9A5B2A;
+      border-radius: 2px;
+      cursor: pointer;
+      border: 1px solid #231F1D;
+    }
+    /* Анимация скелетона при смене фильтров */
+    @keyframes skeletonPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.85; }
+    }
+    .skeleton-bar {
+      background-color: #E2DBD0;
+      animation: skeletonPulse 1.1s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amberwood selection:text-linen-bg">
+
+  <!-- Верхняя информационная строка -->
+  <div class="border-b border-linen-line bg-linen-surface text-xs text-linen-muted">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span>Производственный цех: проезд Строителей, 14, корпус 2</span>
+        <span class="hidden sm:inline text-linen-line">|</span>
+        <span class="hidden sm:inline">Прием в мастерской по записи: Пн, Сб с 10:00 до 19:00</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span>Камерная сушка древесины (влажность 8%)</span>
+        <span class="text-linen-line">|</span>
+        <button type="button" onclick="openLegalModal('offer')" class="underline hover:text-espresso transition-colors">Оферта</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Основная шапка -->
+  <header class="sticky top-0 z-40 bg-linen-bg/95 border-b border-linen-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Логотип мастерской -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 border border-espresso flex items-center justify-center bg-linen-surface group-hover:border-amberwood transition-colors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 6h16M4 6v12h16V6M9 6v12M15 6v12M4 12h16" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif-title font-bold text-lg tracking-tight block leading-none text-espresso">Верстак и Брус</span>
+          <span class="text-[11px] uppercase tracking-wider text-linen-muted block mt-0.5">Столярная мастерская</span>
+        </div>
+      </a>
+
+      <!-- Навигация -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-espresso">
+        <a href="#catalog" class="hover:text-amberwood transition-colors">Каталог изделий</a>
+        <a href="#materials" class="hover:text-amberwood transition-colors">Материалы и фурнитура</a>
+        <a href="#calculator" class="hover:text-amberwood transition-colors">Расчет стоимости</a>
+        <a href="#contacts" class="hover:text-amberwood transition-colors">Цех и контакты</a>
+      </nav>
+
+      <!-- Контакты и кнопка замера -->
+      <div class="flex items-center gap-4">
+        <a href="tel:+79281456720" class="hidden sm:block text-right">
+          <span class="block font-serif-title font-bold text-sm text-espresso">+7 (928) 145-67-20</span>
+          <span class="block text-[11px] text-linen-muted">Технолог мастерской</span>
+        </a>
+        <a href="#contacts" class="px-4 py-2 bg-espresso text-linen-bg text-xs sm:text-sm font-bold rounded-xs border border-espresso hover:bg-amberwood hover:border-amberwood transition-colors">
+          Заказать замер
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Первый экран -->
+  <section class="border-b border-linen-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        
+        <!-- Левая колонка: Описание и производственные показатели -->
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          <div>
+            <div class="inline-block px-2.5 py-1 border border-linen-line bg-linen-surface text-xs uppercase tracking-wider text-linen-muted mb-5">
+              Индивидуальное столярное производство с 2015 года
+            </div>
+            <h1 class="font-serif-title font-bold text-3xl sm:text-4xl lg:text-[44px] leading-[1.14] tracking-tight text-espresso mb-6">
+              Мебель из массива дуба и ясеня по индивидуальным чертежам
+            </h1>
+            <p class="text-base sm:text-lg text-espresso-soft leading-relaxed max-w-2xl mb-8">
+              Проектируем и собираем обеденные столы, системы хранения, стеллажи и рабочие кабинеты из цельноламельного щита. Применяем классические шиповые соединения, натуральные масла с твердым воском и скрытую фурнитуру.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 mb-12">
+              <a href="#calculator" class="px-6 py-3.5 bg-amberwood text-linen-bg font-bold text-sm rounded-xs border border-amberwood hover:bg-amberwood-dark transition-colors">
+                Рассчитать стоимость изделия
+              </a>
+              <a href="#catalog" class="px-6 py-3.5 bg-linen-surface text-espresso font-bold text-sm rounded-xs border border-linen-line hover:border-espresso transition-colors">
+                Смотреть чертежи и работы
+              </a>
+            </div>
+          </div>
+
+          <!-- Производственная таблица фактов (4 ячейки в единой сетке) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-linen-line">
+            <div class="p-4 border-r border-b border-linen-line bg-linen-bg">
+              <div class="font-serif-title font-bold text-2xl sm:text-3xl text-espresso">7–9%</div>
+              <div class="text-xs text-linen-muted mt-1">контрольная влажность мебельного щита</div>
+            </div>
+            <div class="p-4 border-r border-b border-linen-line bg-linen-bg">
+              <div class="font-serif-title font-bold text-2xl sm:text-3xl text-espresso">40 мм</div>
+              <div class="text-xs text-linen-muted mt-1">стандартная толщина столешниц из дуба</div>
+            </div>
+            <div class="p-4 border-r border-b border-linen-line bg-linen-bg">
+              <div class="font-serif-title font-bold text-2xl sm:text-3xl text-espresso">25–35 дней</div>
+              <div class="text-xs text-linen-muted mt-1">срок изготовления по рабочему чертежу</div>
+            </div>
+            <div class="p-4 border-r border-b border-linen-line bg-linen-bg">
+              <div class="font-serif-title font-bold text-2xl sm:text-3xl text-espresso">5 лет</div>
+              <div class="text-xs text-linen-muted mt-1">гарантия на геометрию и клеевые швы</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Авторский SVG-чертеж соединения «ласточкин хвост» -->
+        <div class="lg:col-span-5 border border-linen-line bg-linen-surface p-5 sm:p-6">
+          <div class="flex items-center justify-between border-b border-linen-line pb-3 mb-4">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-amberwood font-bold">Узел конструкции № 04</span>
+              <h2 class="font-serif-title font-bold text-lg text-espresso">Соединение «Ласточкин хвост»</h2>
+            </div>
+            <span class="px-2 py-1 text-xs border border-linen-line bg-linen-bg font-bold">ГОСТ 9330-2016</span>
+          </div>
+
+          <div class="border border-linen-line bg-linen-bg p-4 mb-4">
+            <svg viewBox="0 0 420 250" class="w-full h-auto text-espresso" fill="none" stroke="currentColor">
+              <!-- Осевые и размерные линии -->
+              <line x1="20" y1="225" x2="400" y2="225" stroke="#D8D1C5" stroke-width="1" stroke-dasharray="4 3" />
+              <line x1="35" y1="20" x2="35" y2="235" stroke="#D8D1C5" stroke-width="1" stroke-dasharray="4 3" />
+              
+              <!-- Левая деталь (Шипы / Pins) в изометрической проекции -->
+              <g stroke-width="1.5">
+                <!-- Верхняя плоскость левой доски -->
+                <polygon points="55,65 165,30 195,42 175,54 195,66 175,78 195,90 85,125" fill="#EDE8DD" />
+                <!-- Торец и шипы -->
+                <polygon points="85,125 195,90 195,155 85,190" fill="#E3DDD0" />
+                <!-- Вырезы под хвосты (темные пазы) -->
+                <polygon points="175,54 195,42 195,66" fill="#231F1D" fill-opacity="0.15" />
+                <polygon points="175,78 195,66 195,90" fill="#231F1D" fill-opacity="0.15" />
+                <!-- Передняя грань -->
+                <polygon points="55,65 85,125 85,190 55,130" fill="#D8D1C5" />
+              </g>
+
+              <!-- Правая деталь (Проушины / Tails) с выносом сборки -->
+              <g stroke-width="1.5">
+                <!-- Верхняя плоскость правой доски -->
+                <polygon points="235,62 345,27 375,87 265,122 245,110 265,98 245,86 265,74" fill="#F5F2EB" />
+                <!-- Хвосты крупным планом -->
+                <polygon points="235,62 265,74 265,139 235,127" fill="#9A5B2A" fill-opacity="0.22" />
+                <polygon points="245,86 265,98 265,163 245,151" fill="#9A5B2A" fill-opacity="0.22" />
+                <!-- Правая боковая грань -->
+                <polygon points="345,27 375,87 375,152 345,92" fill="#EDE8DD" />
+                <!-- Нижняя/передняя грань -->
+                <polygon points="265,122 375,87 375,152 265,187" fill="#E3DDD0" />
+              </g>
+
+              <!-- Линии сопряжения (направление сборки) -->
+              <line x1="198" y1="54" x2="232" y2="62" stroke="#9A5B2A" stroke-width="1.2" stroke-dasharray="3 2" />
+              <line x1="198" y1="78" x2="242" y2="86" stroke="#9A5B2A" stroke-width="1.2" stroke-dasharray="3 2" />
+              <line x1="198" y1="120" x2="242" y2="128" stroke="#9A5B2A" stroke-width="1.2" stroke-dasharray="3 2" />
+
+              <!-- Технические выноски -->
+              <line x1="252" y1="70" x2="290" y2="22" stroke="#231F1D" stroke-width="1" />
+              <line x1="290" y1="22" x2="395" y2="22" stroke="#231F1D" stroke-width="1" />
+              <text x="294" y="18" fill="#231F1D" stroke="none" font-size="9.5" font-weight="700" font-family="PT Sans">Угол скоса шипа 1:8 (дуб)</text>
+
+              <line x1="120" y1="155" x2="120" y2="210" stroke="#231F1D" stroke-width="1" />
+              <line x1="120" y1="210" x2="255" y2="210" stroke="#231F1D" stroke-width="1" />
+              <text x="125" y="205" fill="#6E675F" stroke="none" font-size="9.5" font-family="PT Sans">Механическая фиксация без саморезов</text>
+            </svg>
+          </div>
+
+          <dl class="space-y-2 text-sm border-b border-linen-line pb-4 mb-4">
+            <div class="flex justify-between">
+              <dt class="text-linen-muted">Применение в изделиях:</dt>
+              <dd class="font-bold text-right text-espresso">Выдвижные ящики, царги столов, корпусы комодов</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-linen-muted">Клеевой состав:</dt>
+              <dd class="font-bold text-right text-espresso">Полиуретановый влагостойкий класс D4</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-linen-muted">Шлифовка перед покрытием:</dt>
+              <dd class="font-bold text-right text-espresso">Зернистость P120, P180, P240 с поднятием ворса</dd>
+            </div>
+          </dl>
+
+          <div class="flex items-center justify-between text-xs text-linen-muted">
+            <span>Подбор рисунка волокон (рубашки) вручную</span>
+            <a href="#materials" class="text-espresso font-bold underline hover:text-amberwood">Спецификация пород →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Интерактивный каталог выполненных изделий -->
+  <section id="catalog" class="py-12 lg:py-16 border-b border-linen-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-linen-line mb-8">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-linen-muted block mb-1">Архив мастерской и типовые проекты</span>
+          <h2 class="font-serif-title font-bold text-2xl sm:text-3xl text-espresso">Выполненные изделия и рабочие эскизы</h2>
+        </div>
+        <p class="text-sm text-linen-muted max-w-md">
+          Каждое изделие адаптируется под габариты вашего помещения. Отфильтруйте каталог по породе древесины или категории мебели.
+        </p>
+      </div>
+
+      <!-- Панель фильтров -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 bg-linen-surface p-4 border border-linen-line">
+        <!-- Порода дерева -->
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-linen-muted mb-2 font-bold">Порода древесины</label>
+          <div class="grid grid-cols-3 border border-linen-line bg-linen-bg text-xs font-bold" id="wood-filters">
+            <button type="button" data-wood="all" class="wood-btn py-2 px-2 bg-espresso text-linen-bg transition-colors">Все породы</button>
+            <button type="button" data-wood="oak" class="wood-btn py-2 px-2 border-l border-linen-line hover:bg-linen-surface transition-colors">Дуб</button>
+            <button type="button" data-wood="ash" class="wood-btn py-2 px-2 border-l border-linen-line hover:bg-linen-surface transition-colors">Ясень</button>
+          </div>
+        </div>
+
+        <!-- Тип мебели -->
+        <div>
+          <label for="category-filter" class="block text-xs uppercase tracking-wider text-linen-muted mb-2 font-bold">Категория мебели</label>
+          <select id="category-filter" class="w-full py-2 px-3 bg-linen-bg border border-linen-line text-xs font-bold text-espresso focus:outline-none focus:border-espresso">
+            <option value="all">Все категории изделий</option>
+            <option value="tables">Обеденные и письменные столы</option>
+            <option value="storage">Комоды и тумбы</option>
+            <option value="shelving">Стеллажи и библиотеки</option>
+          </select>
+        </div>
+
+        <!-- Сортировка -->
+        <div>
+          <label for="sort-catalog" class="block text-xs uppercase tracking-wider text-linen-muted mb-2 font-bold">Порядок вывода</label>
+          <select id="sort-catalog" class="w-full py-2 px-3 bg-linen-bg border border-linen-line text-xs font-bold text-espresso focus:outline-none focus:border-espresso">
+            <option value="default">По номеру проекта</option>
+            <option value="price-asc">Сначала меньшая стоимость</option>
+            <option value="price-desc">Сначала большая стоимость</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Скелетон загрузки при переключении фильтров -->
+      <div id="catalog-skeleton" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="border border-linen-line p-6 bg-linen-surface">
+          <div class="h-4 w-1/3 skeleton-bar mb-4"></div>
+          <div class="h-44 w-full skeleton-bar mb-4"></div>
+          <div class="h-4 w-2/3 skeleton-bar"></div>
+        </div>
+        <div class="border border-linen-line p-6 bg-linen-surface">
+          <div class="h-4 w-1/3 skeleton-bar mb-4"></div>
+          <div class="h-44 w-full skeleton-bar mb-4"></div>
+          <div class="h-4 w-2/3 skeleton-bar"></div>
+        </div>
+      </div>
+
+      <!-- Сетка изделий (строго 2 колонки) -->
+      <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Заполняется скриптом -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Таблица материалов, фурнитуры и покрытий -->
+  <section id="materials" class="py-12 lg:py-16 border-b border-linen-line bg-linen-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs uppercase tracking-wider text-linen-muted block mb-1">Технический регламент</span>
+        <h2 class="font-serif-title font-bold text-2xl sm:text-3xl text-espresso">Материалы, защитные покрытия и фурнитура</h2>
+      </div>
+
+      <div class="overflow-x-auto border border-linen-line bg-linen-bg">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-linen-line bg-linen-surface text-xs uppercase tracking-wider text-linen-muted">
+              <th class="py-3.5 px-4 border-r border-linen-line font-bold">Компонент</th>
+              <th class="py-3.5 px-4 border-r border-linen-line font-bold">Спецификация и производитель</th>
+              <th class="py-3.5 px-4 border-r border-linen-line font-bold">Технические характеристики</th>
+              <th class="py-3.5 px-4 font-bold">Эксплуатационные свойства</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-linen-line">
+            <tr>
+              <td class="py-4 px-4 border-r border-linen-line font-serif-title font-bold text-espresso">Массив кавказского дуба</td>
+              <td class="py-4 px-4 border-r border-linen-line">Цельноламельный щит сорта А/А, ширина ламели 45–60 мм</td>
+              <td class="py-4 px-4 border-r border-linen-line">Плотность 720 кг/м³, твердость по Бринеллю 3.8 HB</td>
+              <td class="py-4 px-4 text-espresso-soft">Высокая стойкость к ударным нагрузкам, выраженная тангенциальная текстура, стабильность геометрии</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 border-r border-linen-line font-serif-title font-bold text-espresso">Массив дальневосточного ясеня</td>
+              <td class="py-4 px-4 border-r border-linen-line">Цельноламельный щит сорта А/А, отбор по тону</td>
+              <td class="py-4 px-4 border-r border-linen-line">Плотность 690 кг/м³, твердость по Бринеллю 4.0 HB</td>
+              <td class="py-4 px-4 text-espresso-soft">Светлый оттенок с контрастными годичными кольцами, высокая упругость при изгибе</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 border-r border-linen-line font-serif-title font-bold text-espresso">Защитное покрытие столешниц</td>
+              <td class="py-4 px-4 border-r border-linen-line">Масло с твердым воском Osmo TopOil (Германия), 2 слоя</td>
+              <td class="py-4 px-4 border-r border-linen-line">Матовый шелковистый финиш, допуск к контакту с пищей (EN 1186)</td>
+              <td class="py-4 px-4 text-espresso-soft">Не отслаивается со временем, допускает локальную реставрацию царапин без перешлифовки всей детали</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 border-r border-linen-line font-serif-title font-bold text-espresso">Двухкомпонентный полиуретановый лак</td>
+              <td class="py-4 px-4 border-r border-linen-line">Sayerlack TZ (Италия), степень блеска 10 или 20 глосс</td>
+              <td class="py-4 px-4 border-r border-linen-line">Сухой остаток 48%, повышенная химическая стойкость</td>
+              <td class="py-4 px-4 text-espresso-soft">Рекомендуется для рабочих столов, кухонных фасадов и зон с высокой влажностью</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 border-r border-linen-line font-serif-title font-bold text-espresso">Выдвижные системы и петли</td>
+              <td class="py-4 px-4 border-r border-linen-line">Blum Tandem / Legrabox и петли Clip top Blumotion (Австрия)</td>
+              <td class="py-4 px-4 border-r border-linen-line">Скрытый монтаж под дном ящика, нагрузка 30 или 50 кг</td>
+              <td class="py-4 px-4 text-espresso-soft">Полное выдвижение, плавное закрывание без доводчиков на виду, ресурс 100 000 циклов</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Интерактивный калькулятор стоимости изделия -->
+  <section id="calculator" class="py-12 lg:py-16 border-b border-linen-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs uppercase tracking-wider text-linen-muted block mb-1">Сметный расчет</span>
+        <h2 class="font-serif-title font-bold text-2xl sm:text-3xl text-espresso">Предварительный расчет стоимости изделия</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 border border-linen-line bg-linen-surface">
+        <!-- Левая часть: Настройка параметров -->
+        <div class="lg:col-span-7 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-linen-line bg-linen-bg">
+          
+          <!-- Выбор типа изделия -->
+          <div class="mb-6">
+            <label class="block text-xs uppercase tracking-wider text-linen-muted mb-2 font-bold">Тип изделия</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 border border-linen-line text-xs font-bold">
+              <button type="button" data-item="table" class="calc-item-btn py-2.5 px-3 bg-espresso text-linen-bg text-left sm:text-center transition-colors">
+                Обеденный стол
+              </button>
+              <button type="button" data-item="commode" class="calc-item-btn py-2.5 px-3 border-t sm:border-t-0 sm:border-l border-linen-line hover:bg-linen-surface text-left sm:text-center transition-colors">
+                Комод с ящиками
+              </button>
+              <button type="button" data-item="rack" class="calc-item-btn py-2.5 px-3 border-t sm:border-t-0 sm:border-l border-linen-line hover:bg-linen-surface text-left sm:text-center transition-colors">
+                Книжный стеллаж
+              </button>
+            </div>
+          </div>
+
+          <!-- Порода древесины -->
+          <div class="mb-6">
+            <label class="block text-xs uppercase tracking-wider text-linen-muted mb-2 font-bold">Порода древесины</label>
+            <div class="grid grid-cols-2 border border-linen-line text-xs font-bold">
+              <button type="button" data-species="oak" class="calc-species-btn py-2.5 px-3 bg-espresso text-linen-bg transition-colors">
+                Массив дуба (коэф. 1.25)
+              </button>
+              <button type="button" data-species="ash" class="calc-species-btn py-2.5 px-3 border-l border-linen-line hover:bg-linen-surface transition-colors">
+                Массив ясеня (коэф. 1.0)
+              </button>
+            </div>
+          </div>
+
+          <!-- Длина изделия -->
+          <div class="mb-6">
+            <div class="flex justify-between text-sm mb-2">
+              <span class="text-linen-muted">Длина (ширина) изделия</span>
+              <span id="calc-length-val" class="font-serif-title font-bold text-espresso">1800 мм</span>
+            </div>
+            <input type="range" id="calc-length" min="1000" max="2800" step="100" value="1800">
+            <div class="flex justify-between text-[11px] text-linen-muted mt-1">
+              <span>1000 мм</span>
+              <span>2800 мм</span>
+            </div>
+          </div>
+
+          <!-- Глубина / Высота -->
+          <div class="mb-6">
+            <div class="flex justify-between text-sm mb-2">
+              <span id="calc-second-label" class="text-linen-muted">Ширина столешницы</span>
+              <span id="calc-depth-val" class="font-serif-title font-bold text-espresso">900 мм</span>
+            </div>
+            <input type="range" id="calc-depth" min="450" max="1100" step="50" value="900">
+            <div class="flex justify-between text-[11px] text-linen-muted mt-1">
+              <span>450 мм</span>
+              <span>1100 мм</span>
+            </div>
+          </div>
+
+          <!-- Тип покрытия -->
+          <div>
+            <label for="calc-coating" class="block text-xs uppercase tracking-wider text-linen-muted mb-2 font-bold">Финишное покрытие</label>
+            <select id="calc-coating" class="w-full py-2.5 px-3 bg-linen-surface border border-linen-line text-xs font-bold text-espresso focus:outline-none focus:border-espresso">
+              <option value="oil">Масло с твердым воском Osmo (бесцветное матовое)</option>
+              <option value="tinted">Тонировка морилкой + масло с твердым воском (+8%)</option>
+              <option value="lacquer">Двухкомпонентный полиуретановый лак Sayerlack (+12%)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Правая часть: Итоговая смета -->
+        <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-linen-muted block mb-1">Ориентировочная смета</span>
+            <div class="font-serif-title font-bold text-3xl sm:text-4xl text-amberwood mb-6" id="calc-total-price">
+              74 250 ₽
+            </div>
+
+            <dl class="space-y-3 text-sm border-t border-b border-linen-line py-4 mb-6">
+              <div class="flex justify-between">
+                <dt class="text-linen-muted">Конфигурация:</dt>
+                <dd class="font-bold text-espresso text-right" id="calc-summary-item">Обеденный стол, 1800×900 мм</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-linen-muted">Материал и щит:</dt>
+                <dd class="font-bold text-espresso text-right" id="calc-summary-wood">Массив дуба, 40 мм</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-linen-muted">Срок изготовления:</dt>
+                <dd class="font-bold text-espresso text-right">25 рабочих дней</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-linen-muted">Предоплата по договору:</dt>
+                <dd class="font-bold text-espresso text-right">50% при запуске в цех</dd>
+              </div>
+            </dl>
+            <p class="text-xs text-linen-muted leading-relaxed mb-6">
+              В расчет включена стоимость древесины, раскроя, склейки, шлифовки, покрытия в 2 слоя и контрольной сборки в цехе. Доставка и подъем рассчитываются по адресу.
+            </p>
+          </div>
+
+          <button type="button" onclick="sendCalcToForm()" class="w-full py-3.5 px-4 bg-espresso text-linen-bg text-sm font-bold rounded-xs border border-espresso hover:bg-amberwood hover:border-amberwood transition-colors">
+            Перенести расчет в заявку на замер
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты, схема проезда на SVG и форма обратной связи -->
+  <section id="contacts" class="py-12 lg:py-16 bg-linen-surface border-b border-linen-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs uppercase tracking-wider text-linen-muted block mb-1">Расположение производства</span>
+        <h2 class="font-serif-title font-bold text-2xl sm:text-3xl text-espresso">Схема проезда в цех и заявка на выезд технолога</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Левая колонка: Схема проезда SVG + адрес -->
+        <div class="lg:col-span-7 border border-linen-line bg-linen-bg p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-linen-line text-xs">
+              <span class="font-bold text-espresso">г. Волгодонск, проезд Строителей, 14, корпус 2</span>
+              <span class="text-linen-muted">Пропускной режим, звонок за 20 минут до приезда</span>
+            </div>
+
+            <!-- Карта-схема проезда SVG -->
+            <div class="border border-linen-line bg-linen-surface/50 p-2 mb-4">
+              <svg viewBox="0 0 560 290" class="w-full h-auto" fill="none">
+                <rect x="0" y="0" width="560" height="290" fill="#F5F2EB" />
+                
+                <!-- Жуковское шоссе (главная дорога слева направо внизу) -->
+                <rect x="0" y="215" width="560" height="32" fill="#D8D1C5" stroke="#6E675F" stroke-width="0.7" />
+                <line x1="0" y1="231" x2="560" y2="231" stroke="#F5F2EB" stroke-width="1.2" stroke-dasharray="8 6" />
+                <text x="280" y="234" fill="#231F1D" font-size="10" font-weight="700" font-family="PT Sans" text-anchor="middle" letter-spacing="1.5">ЖУКОВСКОЕ ШОССЕ</text>
+
+                <!-- Проезд Строителей (вертикальный въезд в промзону) -->
+                <rect x="195" y="15" width="28" height="200" fill="#E3DDD0" stroke="#6E675F" stroke-width="0.7" />
+                <text x="209" y="125" fill="#6E675F" font-size="9" font-weight="700" font-family="PT Sans" transform="rotate(-90 209 125)" text-anchor="middle">ПРОЕЗД СТРОИТЕЛЕЙ</text>
+
+                <!-- Въезд на территорию базы -->
+                <rect x="223" y="85" width="45" height="20" fill="#E3DDD0" />
+                <line x1="210" y1="215" x2="210" y2="95" stroke="#9A5B2A" stroke-width="2" stroke-dasharray="4 3" />
+                <line x1="210" y1="95" x2="268" y2="95" stroke="#9A5B2A" stroke-width="2" stroke-dasharray="4 3" />
+
+                <!-- Соседние корпуса -->
+                <rect x="75" y="45" width="95" height="55" fill="#EDE8DD" stroke="#6E675F" stroke-width="1" />
+                <text x="122" y="76" fill="#6E675F" font-size="9" font-family="PT Sans" text-anchor="middle">Склад пиломатериалов</text>
+
+                <rect x="75" y="125" width="95" height="55" fill="#EDE8DD" stroke="#6E675F" stroke-width="1" />
+                <text x="122" y="156" fill="#6E675F" font-size="9" font-family="PT Sans" text-anchor="middle">проезд Строителей, 12</text>
+
+                <!-- Здание столярной мастерской Верстак и Брус -->
+                <rect x="268" y="60" width="145" height="70" fill="#9A5B2A" stroke="#231F1D" stroke-width="1.5" />
+                <text x="340" y="92" fill="#F5F2EB" font-size="11" font-weight="700" font-family="Lora" text-anchor="middle">«ВЕРСТАК И БРУС»</text>
+                <text x="340" y="108" fill="#F5F2EB" font-size="9" font-family="PT Sans" text-anchor="middle">Цех и шоурум образцов (корп. 2)</text>
+
+                <!-- КПП и гостевая парковка -->
+                <rect x="242" y="68" width="18" height="14" fill="#231F1D" />
+                <text x="251" y="62" fill="#231F1D" font-size="8" font-weight="700" font-family="PT Sans" text-anchor="middle">КПП</text>
+
+                <rect x="268" y="145" width="145" height="36" fill="#EDE8DD" stroke="#6E675F" stroke-width="1" />
+                <text x="340" y="166" fill="#6E675F" font-size="9" font-family="PT Sans" text-anchor="middle">Парковка для клиентов</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs pt-2">
+            <div>
+              <span class="text-linen-muted block">Телефон цеха и технолога:</span>
+              <a href="tel:+79281456720" class="font-bold text-sm text-espresso hover:text-amberwood">+7 (928) 145-67-20</a>
+            </div>
+            <div>
+              <span class="text-linen-muted block">Почта для чертежей и ТЗ:</span>
+              <a href="mailto:zakaz@verstak-brus.ru" class="font-bold text-sm text-espresso hover:text-amberwood">zakaz@verstak-brus.ru</a>
+            </div>
+            <div>
+              <span class="text-linen-muted block">Выезд на замер:</span>
+              <span class="font-bold text-espresso">По городу и району с образцами выкрасов</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Форма обратной связи -->
+        <div class="lg:col-span-5 border border-linen-line bg-linen-bg p-5 sm:p-6">
+          <h3 class="font-serif-title font-bold text-xl text-espresso mb-2">Оставить заявку на расчет или замер</h3>
+          <p class="text-xs text-linen-muted mb-5">
+            Прикрепите описание задачи или передайте данные из калькулятора. Технолог свяжется с вами, уточнит детали конструкции и согласует время визита.
+          </p>
+
+          <form id="order-form" class="space-y-4">
+            <div>
+              <label for="client-name" class="block text-xs font-bold text-espresso mb-1">Ваше имя *</label>
+              <input type="text" id="client-name" required placeholder="Например, Дмитрий"
+                class="w-full px-3 py-2.5 bg-linen-surface border border-linen-line text-sm text-espresso focus:outline-none focus:border-espresso rounded-xs">
+            </div>
+
+            <div>
+              <label for="client-phone" class="block text-xs font-bold text-espresso mb-1">Телефон для связи *</label>
+              <input type="tel" id="client-phone" required placeholder="+7 (___) ___-__-__"
+                class="w-full px-3 py-2.5 bg-linen-surface border border-linen-line text-sm text-espresso focus:outline-none focus:border-espresso rounded-xs">
+            </div>
+
+            <div>
+              <label for="client-task" class="block text-xs font-bold text-espresso mb-1">Параметры изделия или вопрос</label>
+              <textarea id="client-task" rows="3" placeholder="Укажите желаемые размеры, породу дерева или адрес для замера"
+                class="w-full px-3 py-2.5 bg-linen-surface border border-linen-line text-sm text-espresso focus:outline-none focus:border-espresso rounded-xs"></textarea>
+            </div>
+
+            <div class="flex items-start gap-2.5 pt-1">
+              <input type="checkbox" id="client-agree" required checked class="mt-1 accent-amberwood">
+              <label for="client-agree" class="text-[11px] text-linen-muted leading-snug">
+                Даю согласие на обработку персональных данных в соответствии с 
+                <button type="button" onclick="openLegalModal('privacy')" class="underline text-espresso hover:text-amberwood">Политикой конфиденциальности</button> 
+                и принимаю условия 
+                <button type="button" onclick="openLegalModal('offer')" class="underline text-espresso hover:text-amberwood">Публичной оферты</button>.
+              </label>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-4 bg-amberwood text-linen-bg font-bold text-sm rounded-xs border border-amberwood hover:bg-amberwood-dark transition-colors">
+              Отправить заявку в мастерскую
+            </button>
+
+            <div id="order-success" class="hidden p-3 border border-espresso bg-linen-surface text-xs text-espresso">
+              Заявка зарегистрирована. Технолог мастерской «Верстак и Брус» перезвонит вам в рабочее время для уточнения деталей чертежа.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Футер с реквизитами ИП и документами -->
+  <footer class="bg-espresso text-linen-bg py-10 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-espresso-soft">
+        <div class="md:col-span-5 space-y-2">
+          <div class="font-serif-title font-bold text-base tracking-tight text-linen-bg">Столярная мастерская «Верстак и Брус»</div>
+          <p class="text-linen-line leading-relaxed">
+            ИП Громов Сергей Николаевич. Производство корпусной и обеденной мебели из массива твердых пород дерева по индивидуальным проектам.
+          </p>
+          <p class="text-linen-muted">
+            ИНН 614311849205 / ОГРНИП 315617400019482 / Цех: г. Волгодонск, проезд Строителей, 14, корп. 2
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2">
+          <div class="font-bold uppercase tracking-wider text-linen-line">Правовая информация</div>
+          <ul class="space-y-1.5 text-linen-muted">
+            <li>
+              <button type="button" onclick="openLegalModal('offer')" class="hover:text-linen-bg underline transition-colors">
+                Публичная оферта на изготовление столярных изделий
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openLegalModal('privacy')" class="hover:text-linen-bg underline transition-colors">
+                Политика обработки персональных данных (ФЗ-152)
+              </button>
+            </li>
+            <li>
+              <a href="#materials" class="hover:text-linen-bg transition-colors">Правила эксплуатации мебели из натурального массива</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-2">
+          <div class="font-bold uppercase tracking-wider text-linen-line">Связаться с цехом</div>
+          <div class="text-sm font-serif-title font-bold text-linen-bg">+7 (928) 145-67-20</div>
+          <div class="text-linen-muted">zakaz@verstak-brus.ru</div>
+          <div class="text-linen-muted">Пн, Сб: 10:00–19:00</div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-linen-muted">
+        <p>
+          Материалы сайта носят справочный характер и не являются публичной офертой, определяемой положениями статьи 437 Гражданского кодекса Российской Федерации.
+        </p>
+        <span class="shrink-0">© 2026 Мастерская «Верстак и Брус»</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно для Оферты и Политики данных -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-espresso/75 flex items-center justify-center p-4">
+    <div class="bg-linen-bg border border-espresso max-w-2xl w-full max-h-[85vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-linen-line flex items-center justify-between bg-linen-surface">
+        <h3 id="modal-heading" class="font-serif-title font-bold text-lg text-espresso">Документ</h3>
+        <button type="button" onclick="closeLegalModal()" class="px-2.5 py-1 border border-linen-line bg-linen-bg text-xs font-bold hover:border-espresso">
+          Закрыть [ESC]
+        </button>
+      </div>
+      <div id="modal-content" class="p-6 overflow-y-auto text-sm text-espresso-soft space-y-4 leading-relaxed">
+        <!-- Текст документа -->
+      </div>
+      <div class="px-6 py-3 border-t border-linen-line bg-linen-surface flex justify-end">
+        <button type="button" onclick="closeLegalModal()" class="px-5 py-2 bg-espresso text-linen-bg text-xs font-bold rounded-xs">
+          Ознакомлен
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Каталог выполненных работ мастерской «Верстак и Брус»
+    const furnitureCatalog = [
+      {
+        id: 'PRJ-01',
+        category: 'tables',
+        wood: 'oak',
+        woodLabel: 'Массив дуба (40 мм)',
+        title: 'Обеденный стол «Ополье»',
+        dimensions: '2000 × 950 × 750 мм',
+        coating: 'Масло Osmo TopOil матовое',
+        price: 82000,
+        photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Oak_dining_table_and_chairs.jpg/800px-Oak_dining_table_and_chairs.jpg',
+        photoAlt: 'Обеденный стол из массива дуба в интерьере',
+        svgSketch: `
+          <svg viewBox="0 0 280 175" class="w-full h-52 text-espresso" fill="none" stroke="currentColor">
+            <!-- Столешница (вид спереди/аксонометрия) -->
+            <rect x="25" y="32" width="230" height="14" fill="#EDE8DD" stroke-width="1.8" />
+            <!-- Подстолье (царга) -->
+            <rect x="48" y="46" width="184" height="16" fill="#E3DDD0" stroke-width="1.4" />
+            <!-- Опоры с косым запилом -->
+            <polygon points="48,62 64,62 56,148 40,148" fill="#EDE8DD" stroke-width="1.6" />
+            <polygon points="216,62 232,62 240,148 224,148" fill="#EDE8DD" stroke-width="1.6" />
+            <!-- Размерные линии -->
+            <line x1="25" y1="20" x2="255" y2="20" stroke="#9A5B2A" stroke-width="1" />
+            <line x1="25" y1="15" x2="25" y2="25" stroke="#9A5B2A" stroke-width="1" />
+            <line x1="255" y1="15" x2="255" y2="25" stroke="#9A5B2A" stroke-width="1" />
+            <text x="140" y="16" fill="#9A5B2A" stroke="none" font-size="9" font-weight="700" text-anchor="middle" font-family="PT Sans">2000 мм</text>
+            <text x="140" y="164" fill="#6E675F" stroke="none" font-size="9" text-anchor="middle" font-family="PT Sans">Скрытые стальные швеллеры против коробления щита</text>
+          </svg>
+        `
+      },
+      {
+        id: 'PRJ-02',
+        category: 'storage',
+        wood: 'ash',
+        woodLabel: 'Массив ясеня (24 мм)',
+        title: 'Комод на шесть ящиков «Донской»',
+        dimensions: '1600 × 480 × 840 мм',
+        coating: 'Тонировка орех + масло с воском',
+        price: 94500,
+        photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Chest_of_drawers_MET_DP215367.jpg/800px-Chest_of_drawers_MET_DP215367.jpg',
+        photoAlt: 'Деревянный комод из массива ясеня с выдвижными ящиками',
+        svgSketch: `
+          <svg viewBox="0 0 280 175" class="w-full h-52 text-espresso" fill="none" stroke="currentColor">
+            <!-- Корпус комода -->
+            <rect x="40" y="25" width="200" height="105" fill="#EDE8DD" stroke-width="1.8" />
+            <!-- Вертикальная перегородка -->
+            <line x1="140" y1="25" x2="140" y2="130" stroke-width="1.5" />
+            <!-- Горизонтальные деления ящиков -->
+            <line x1="40" y1="60" x2="240" y2="60" stroke-width="1.3" />
+            <line x1="40" y1="95" x2="240" y2="95" stroke-width="1.3" />
+            <!-- Интегрированные фрезерованные ручки -->
+            <line x1="78" y1="33" x2="102" y2="33" stroke="#9A5B2A" stroke-width="2.5" />
+            <line x1="178" y1="33" x2="202" y2="33" stroke="#9A5B2A" stroke-width="2.5" />
+            <line x1="78" y1="68" x2="102" y2="68" stroke="#9A5B2A" stroke-width="2.5" />
+            <line x1="178" y1="68" x2="202" y2="68" stroke="#9A5B2A" stroke-width="2.5" />
+            <line x1="78" y1="103" x2="102" y2="103" stroke="#9A5B2A" stroke-width="2.5" />
+            <line x1="178" y1="103" x2="202" y2="103" stroke="#9A5B2A" stroke-width="2.5" />
+            <!-- Цокольное основание -->
+            <rect x="52" y="130" width="12" height="22" fill="#E3DDD0" stroke-width="1.5" />
+            <rect x="216" y="130" width="12" height="22" fill="#E3DDD0" stroke-width="1.5" />
+            <text x="140" y="166" fill="#6E675F" stroke="none" font-size="9" text-anchor="middle" font-family="PT Sans">Направляющие Blum Tandem полного выдвижения</text>
+          </svg>
+        `
+      },
+      {
+        id: 'PRJ-03',
+        category: 'shelving',
+        wood: 'oak',
+        woodLabel: 'Массив дуба (30 мм)',
+        title: 'Библиотечный стеллаж «Архитектор»',
+        dimensions: '1400 × 360 × 2150 мм',
+        coating: 'Матовый лак Sayerlack 10 глосс',
+        price: 108000,
+        photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Wooden_bookcase_with_books.jpg/800px-Wooden_bookcase_with_books.jpg',
+        photoAlt: 'Книжный стеллаж из натурального дуба с открытыми полками',
+        svgSketch: `
+          <svg viewBox="0 0 280 175" class="w-full h-52 text-espresso" fill="none" stroke="currentColor">
+            <!-- Стоевые -->
+            <rect x="70" y="15" width="140" height="140" fill="#EDE8DD" stroke-width="1.8" />
+            <line x1="140" y1="15" x2="140" y2="155" stroke-width="1.5" />
+            <!-- Полки -->
+            <line x1="70" y1="43" x2="210" y2="43" stroke-width="1.4" />
+            <line x1="70" y1="71" x2="210" y2="71" stroke-width="1.4" />
+            <line x1="70" y1="99" x2="210" y2="99" stroke-width="1.4" />
+            <line x1="70" y1="127" x2="210" y2="127" stroke-width="1.4" />
+            <!-- Крестовина жесткости сзади -->
+            <line x1="72" y1="17" x2="208" y2="153" stroke="#9A5B2A" stroke-width="0.9" stroke-dasharray="3 3" />
+            <text x="140" y="168" fill="#6E675F" stroke="none" font-size="9" text-anchor="middle" font-family="PT Sans">Скрытый крепеж к стене от опрокидывания</text>
+          </svg>
+        `
+      },
+      {
+        id: 'PRJ-04',
+        category: 'tables',
+        wood: 'ash',
+        woodLabel: 'Массив ясеня (40 мм)',
+        title: 'Письменный стол с тумбой «Кабинет»',
+        dimensions: '1650 × 750 × 760 мм',
+        coating: 'Масло Osmo + лак на столешнице',
+        price: 76500,
+        photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Wooden_desk_in_study.jpg/800px-Wooden_desk_in_study.jpg',
+        photoAlt: 'Рабочий письменный стол из массива ясеня в кабинете',
+        svgSketch: `
+          <svg viewBox="0 0 280 175" class="w-full h-52 text-espresso" fill="none" stroke="currentColor">
+            <!-- Столешница -->
+            <rect x="30" y="34" width="220" height="12" fill="#EDE8DD" stroke-width="1.8" />
+            <!-- Левая опора -->
+            <rect x="42" y="46" width="14" height="104" fill="#E3DDD0" stroke-width="1.5" />
+            <!-- Правая подвесная тумба на 3 ящика -->
+            <rect x="165" y="46" width="75" height="90" fill="#EDE8DD" stroke-width="1.6" />
+            <line x1="165" y1="76" x2="240" y2="76" stroke-width="1.3" />
+            <line x1="165" y1="106" x2="240" y2="106" stroke-width="1.3" />
+            <!-- Кабель-канал под столешницей -->
+            <rect x="65" y="46" width="90" height="12" fill="#9A5B2A" fill-opacity="0.25" stroke-width="1" />
+            <text x="140" y="166" fill="#6E675F" stroke="none" font-size="9" text-anchor="middle" font-family="PT Sans">Встроенный лоток для проводов и блоков питания</text>
+          </svg>
+        `
+      }
+    ];
+
+    let activeWood = 'all';
+    const catalogGrid = document.getElementById('catalog-grid');
+    const catalogSkeleton = document.getElementById('catalog-skeleton');
+    const categoryFilter = document.getElementById('category-filter');
+    const sortCatalog = document.getElementById('sort-catalog');
+
+    function formatRub(val) {
+      return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+    }
+
+    function toggleCardView(cardId, mode) {
+      const photoBox = document.getElementById(`photo-box-${cardId}`);
+      const sketchBox = document.getElementById(`sketch-box-${cardId}`);
+      const btnPhoto = document.getElementById(`btn-photo-${cardId}`);
+      const btnSketch = document.getElementById(`btn-sketch-${cardId}`);
+
+      if (mode === 'photo') {
+        photoBox.classList.remove('hidden');
+        sketchBox.classList.add('hidden');
+        btnPhoto.classList.add('bg-espresso', 'text-linen-bg');
+        btnPhoto.classList.remove('bg-linen-bg', 'text-espresso');
+        btnSketch.classList.remove('bg-espresso', 'text-linen-bg');
+        btnSketch.classList.add('bg-linen-bg', 'text-espresso');
+      } else {
+        photoBox.classList.add('hidden');
+        sketchBox.classList.remove('hidden');
+        btnSketch.classList.add('bg-espresso', 'text-linen-bg');
+        btnSketch.classList.remove('bg-linen-bg', 'text-espresso');
+        btnPhoto.classList.remove('bg-espresso', 'text-linen-bg');
+        btnPhoto.classList.add('bg-linen-bg', 'text-espresso');
+      }
+    }
+
+    function renderCatalog() {
+      catalogGrid.classList.add('hidden');
+      catalogSkeleton.classList.remove('hidden');
+
+      setTimeout(() => {
+        const catVal = categoryFilter.value;
+        const sortVal = sortCatalog.value;
+
+        let list = furnitureCatalog.filter(item => {
+          const woodOk = activeWood === 'all' || item.wood === activeWood;
+          const catOk = catVal === 'all' || item.category === catVal;
+          return woodOk && catOk;
+        });
+
+        if (sortVal === 'price-asc') {
+          list.sort((a, b) => a.price - b.price);
+        } else if (sortVal === 'price-desc') {
+          list.sort((a, b) => b.price - a.price);
+        }
+
+        if (list.length === 0) {
+          catalogGrid.innerHTML = `
+            <div class="col-span-full p-8 border border-linen-line bg-linen-surface text-center">
+              <p class="font-serif-title font-bold text-base text-espresso mb-2">По выбранным фильтрам изделий не найдено</p>
+              <p class="text-xs text-linen-muted">Сбросьте фильтр породы дерева или категории, чтобы увидеть доступные работы.</p>
+            </div>
+          `;
+        } else {
+          catalogGrid.innerHTML = list.map(item => `
+            <article class="border border-linen-line bg-linen-bg p-5 sm:p-6 flex flex-col justify-between hover:border-espresso transition-colors">
+              <div>
+                <div class="flex items-start justify-between gap-2 pb-3 mb-4 border-b border-linen-line">
+                  <div>
+                    <span class="text-xs text-amberwood font-bold uppercase tracking-wider block">${item.id} · ${item.woodLabel}</span>
+                    <h3 class="font-serif-title font-bold text-lg text-espresso">${item.title}</h3>
+                  </div>
+                  <span class="px-2 py-1 border border-linen-line bg-linen-surface text-xs font-bold shrink-0">
+                    ${item.dimensions}
+                  </span>
+                </div>
+
+                <!-- Переключатель Фото / Рабочий чертеж -->
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] uppercase tracking-wider text-linen-muted font-bold">Вид представления</span>
+                  <div class="inline-flex border border-linen-line text-[11px] font-bold">
+                    <button type="button" id="btn-photo-${item.id}" onclick="toggleCardView('${item.id}', 'photo')" class="px-2.5 py-1 bg-espresso text-linen-bg transition-colors">
+                      Фото изделия
+                    </button>
+                    <button type="button" id="btn-sketch-${item.id}" onclick="toggleCardView('${item.id}', 'sketch')" class="px-2.5 py-1 bg-linen-bg text-espresso border-l border-linen-line transition-colors">
+                      Чертеж
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Фотография готовой работы -->
+                <div id="photo-box-${item.id}" class="border border-linen-line bg-linen-surface mb-4 overflow-hidden">
+                  <img
+                    src="${item.photoUrl}"
+                    alt="${item.photoAlt}"
+                    referrerpolicy="no-referrer"
+                    onerror="this.onerror=null; toggleCardView('${item.id}', 'sketch');"
+                    class="w-full h-56 object-cover block"
+                  />
+                </div>
+
+                <!-- Рабочий эскиз изделия (скрыт по умолчанию, открывается по кнопке) -->
+                <div id="sketch-box-${item.id}" class="hidden border border-linen-line bg-linen-surface/40 p-3 mb-4">
+                  ${item.svgSketch}
+                </div>
+
+                <div class="flex items-center justify-between py-2.5 px-3 border border-linen-line bg-linen-surface text-xs mb-4">
+                  <span class="text-linen-muted">Покрытие в базовой комплектации:</span>
+                  <span class="font-bold text-espresso">${item.coating}</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div>
+                  <span class="text-[11px] text-linen-muted block">Стоимость изготовления</span>
+                  <span class="font-serif-title font-bold text-xl text-espresso">${formatRub(item.price)}</span>
+                </div>
+                <button type="button" onclick="orderSimilar('${item.title} (${item.dimensions}, ${item.woodLabel})')" class="px-4 py-2 bg-espresso text-linen-bg text-xs font-bold hover:bg-amberwood transition-colors">
+                  Заказать по своим размерам
+                </button>
+              </div>
+            </article>
+          `).join('');
+        }
+
+        catalogSkeleton.classList.add('hidden');
+        catalogGrid.classList.remove('hidden');
+      }, 220);
+    }
+
+    document.querySelectorAll('.wood-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.wood-btn').forEach(b => {
+          b.classList.remove('bg-espresso', 'text-linen-bg');
+          b.classList.add('hover:bg-linen-surface');
+        });
+        btn.classList.add('bg-espresso', 'text-linen-bg');
+        btn.classList.remove('hover:bg-linen-surface');
+        activeWood = btn.dataset.wood;
+        renderCatalog();
+      });
+    });
+
+    categoryFilter.addEventListener('change', renderCatalog);
+    sortCatalog.addEventListener('change', renderCatalog);
+
+    // Калькулятор стоимости
+    let selectedItemType = 'table';
+    let selectedSpecies = 'oak';
+
+    const itemConfig = {
+      table: { name: 'Обеденный стол', baseRate: 34000, secondLabel: 'Ширина столешницы', thickness: '40 мм' },
+      commode: { name: 'Комод с ящиками', baseRate: 48000, secondLabel: 'Высота корпуса', thickness: '24 мм' },
+      rack: { name: 'Книжный стеллаж', baseRate: 42000, secondLabel: 'Глубина полок', thickness: '30 мм' }
+    };
+
+    const lengthSlider = document.getElementById('calc-length');
+    const depthSlider = document.getElementById('calc-depth');
+    const coatingSelect = document.getElementById('calc-coating');
+
+    function recalculatePrice() {
+      const len = parseInt(lengthSlider.value, 10);
+      const dep = parseInt(depthSlider.value, 10);
+      const cfg = itemConfig[selectedItemType];
+      const speciesMult = selectedSpecies === 'oak' ? 1.25 : 1.0;
+
+      let coatMult = 1.0;
+      if (coatingSelect.value === 'tinted') coatMult = 1.08;
+      if (coatingSelect.value === 'lacquer') coatMult = 1.12;
+
+      // Площадной коэффициент относительно базового габарита (1600 x 800)
+      const sizeFactor = (len / 1600) * (0.65 + 0.35 * (dep / 800));
+      const rawTotal = cfg.baseRate * sizeFactor * speciesMult * coatMult;
+      const finalTotal = Math.round(rawTotal / 500) * 500;
+
+      document.getElementById('calc-length-val').textContent = `${len} мм`;
+      document.getElementById('calc-depth-val').textContent = `${dep} мм`;
+      document.getElementById('calc-second-label').textContent = cfg.secondLabel;
+      document.getElementById('calc-total-price').textContent = formatRub(finalTotal);
+      document.getElementById('calc-summary-item').textContent = `${cfg.name}, ${len}×${dep} мм`;
+      document.getElementById('calc-summary-wood').textContent = `${selectedSpecies === 'oak' ? 'Массив дуба' : 'Массив ясеня'}, ${cfg.thickness}`;
+    }
+
+    document.querySelectorAll('.calc-item-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.calc-item-btn').forEach(b => {
+          b.classList.remove('bg-espresso', 'text-linen-bg');
+          b.classList.add('hover:bg-linen-surface');
+        });
+        btn.classList.add('bg-espresso', 'text-linen-bg');
+        btn.classList.remove('hover:bg-linen-surface');
+        selectedItemType = btn.dataset.item;
+        recalculatePrice();
+      });
+    });
+
+    document.querySelectorAll('.calc-species-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.calc-species-btn').forEach(b => {
+          b.classList.remove('bg-espresso', 'text-linen-bg');
+          b.classList.add('hover:bg-linen-surface');
+        });
+        btn.classList.add('bg-espresso', 'text-linen-bg');
+        btn.classList.remove('hover:bg-linen-surface');
+        selectedSpecies = btn.dataset.species;
+        recalculatePrice();
+      });
+    });
+
+    lengthSlider.addEventListener('input', recalculatePrice);
+    depthSlider.addEventListener('input', recalculatePrice);
+    coatingSelect.addEventListener('change', recalculatePrice);
+
+    function orderSimilar(description) {
+      document.getElementById('client-task').value = `Интересует изготовление по образцу: ${description}`;
+      document.getElementById('contacts').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendCalcToForm() {
+      const itemDesc = document.getElementById('calc-summary-item').textContent;
+      const woodDesc = document.getElementById('calc-summary-wood').textContent;
+      const priceDesc = document.getElementById('calc-total-price').textContent;
+      document.getElementById('client-task').value = `Предварительный расчет с сайта: ${itemDesc}, ${woodDesc}, ориентировочная смета ${priceDesc}. Требуется выезд на замер.`;
+      document.getElementById('contacts').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Отправка формы
+    document.getElementById('order-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('order-success').classList.remove('hidden');
+      this.reset();
+    });
+
+    // Модальные окна правовой документации
+    const legalDocuments = {
+      offer: {
+        title: 'Публичная оферта на изготовление столярных изделий',
+        html: `
+          <p><strong>1. Общие положения</strong><br>Настоящий документ является официальным предложением Индивидуального предпринимателя Громова Сергея Николаевича (ИНН 614311849205, ОГРНИП 315617400019482, адрес производства: г. Волгодонск, проезд Строителей, 14, корп. 2) заключить договор подряда на изготовление мебели из массива древесины по индивидуальному заказу.</p>
+          <p><strong>2. Порядок согласования чертежей</strong><br>Изготовление начинается после проведения контрольного замера помещения, утверждения Заказчиком рабочего чертежа (эскиза) с указанием габаритов, породы древесины и образца выкраса, а также внесения предоплаты в размере 50% от сметной стоимости.</p>
+          <p><strong>3. Природные особенности материала</strong><br>Натуральный массив дуба и ясеня имеет естественную вариативность оттенков, рисунка волокон и мелких здоровых сучков, что подтверждает природное происхождение древесины и не является производственным дефектом.</p>
+        `
+      },
+      privacy: {
+        title: 'Политика обработки персональных данных (ФЗ-152)',
+        html: `
+          <p><strong>1. Оператор персональных данных</strong><br>Оператором является ИП Громов Сергей Николаевич (ИНН 614311849205, адрес цеха: г. Волгодонск, проезд Строителей, 14, корп. 2).</p>
+          <p><strong>2. Цели и состав обрабатываемых сведений</strong><br>При заполнении электронной формы на сайте пользователь предоставляет имя, контактный телефон и описание задачи. Сведения используются исключительно для связи технолога мастерской с пользователем, подготовки сметного расчета и организации выезда на замер.</p>
+          <p><strong>3. Конфиденциальность</strong><br>Оператор обязуется не передавать полученные персональные данные третьим лицам и прекратить их обработку по первому письменному требованию субъекта данных, направленному на электронную почту zakaz@verstak-brus.ru.</p>
+        `
+      }
+    };
+
+    function openLegalModal(docKey) {
+      document.getElementById('modal-heading').textContent = legalDocuments[docKey].title;
+      document.getElementById('modal-content').innerHTML = legalDocuments[docKey].html;
+      document.getElementById('legal-modal').classList.remove('hidden');
+    }
+
+    function closeLegalModal() {
+      document.getElementById('legal-modal').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLegalModal();
+    });
+
+    // Инициализация
+    renderCatalog();
+    recalculatePrice();
+  </script>
+</body>
+</html>
